@@ -1180,3 +1180,141 @@ main:has(> .bh-account-page),main:has(> .bh-auth-page) {
 }
 .bh-owner-shell a:hover,.bh-staff-shell a:hover { color:#B44732!important; }
 @media(prefers-reduced-motion:reduce){.bh-favorite-toast{animation:none!important;}}
+
+
+
+/* Final visual consistency pass — customer storefront, drawers and auth */
+html,body { background:#FAF7F2!important; color:#30241E; }
+body { color-scheme:light; }
+main.bh-storefront { background:#FAF7F2!important; color:#30241E!important; }
+main.bh-storefront .bh-v2-product-card,
+main.bh-storefront .bh-v2-product-info { background:#FFFFFF!important; color:#30241E!important; }
+main.bh-storefront .bh-v2-product-photo { background:#F3ECE3!important; }
+main.bh-storefront .bh-v2-product-title h4 { color:#241A16!important; }
+main.bh-storefront .bh-v2-product-info>p { color:#6F6258!important; }
+main.bh-storefront .bh-product-favorite {
+  background:transparent!important; background-color:transparent!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+  color:#8A817A!important; outline:none!important; transition:transform .18s ease,color .18s ease;
+}
+main.bh-storefront .bh-product-favorite svg { fill:none!important; stroke:currentColor!important; stroke-width:1.8!important; }
+main.bh-storefront .bh-product-favorite.is-favorite { color:#E5484D!important; transform:scale(1.06); }
+main.bh-storefront .bh-product-favorite.is-favorite svg { fill:#E5484D!important; stroke:#E5484D!important; }
+main.bh-storefront .bh-product-favorite:active { transform:scale(.9); }
+
+/* Cart and checkout must never inherit the old dark palette */
+main.bh-storefront .bh-cart-drawer,
+main.bh-storefront .bh-checkout-dialog {
+  background:#FFFFFF!important; background-color:#FFFFFF!important; color:#30241E!important;
+  border:1px solid #E7DDD1!important;
+}
+main.bh-storefront .bh-cart-drawer>div:first-child { background:#FAF7F2!important; border-color:#E7DDD1!important; }
+main.bh-storefront .bh-cart-drawer h2,
+main.bh-storefront .bh-cart-drawer h3,
+main.bh-storefront .bh-checkout-dialog h2,
+main.bh-storefront .bh-checkout-dialog h3,
+main.bh-storefront .bh-cart-drawer [class*="text-white"],
+main.bh-storefront .bh-checkout-dialog [class*="text-white"] { color:#30241E!important; }
+main.bh-storefront .bh-cart-drawer p,
+main.bh-storefront .bh-checkout-dialog p,
+main.bh-storefront .bh-cart-drawer [class*="text-[#aaa"],
+main.bh-storefront .bh-checkout-dialog [class*="text-[#aaa"],
+main.bh-storefront .bh-checkout-dialog label { color:#76685D!important; }
+main.bh-storefront .bh-cart-drawer [class*="bg-[#202019]"],
+main.bh-storefront .bh-cart-drawer [class*="bg-[#171713]"],
+main.bh-storefront .bh-cart-drawer [class*="bg-[#11110e]"],
+main.bh-storefront .bh-cart-drawer [class*="bg-[#282313]"],
+main.bh-storefront .bh-checkout-dialog [class*="bg-[#202019]"],
+main.bh-storefront .bh-checkout-dialog [class*="bg-[#171713]"],
+main.bh-storefront .bh-checkout-dialog [class*="bg-[#10100d]"],
+main.bh-storefront .bh-checkout-dialog [class*="bg-[#11110e]"],
+main.bh-storefront .bh-checkout-dialog [class*="bg-[#242116]"],
+main.bh-storefront .bh-checkout-dialog [class*="bg-[#282313]"] {
+  background:#F8F3ED!important; background-color:#F8F3ED!important; color:#30241E!important;
+}
+main.bh-storefront .bh-cart-drawer [class*="border-white"],
+main.bh-storefront .bh-checkout-dialog [class*="border-white"] { border-color:#E7DDD1!important; }
+main.bh-storefront .bh-cart-drawer input,
+main.bh-storefront .bh-cart-drawer select,
+main.bh-storefront .bh-cart-drawer textarea,
+main.bh-storefront .bh-checkout-dialog input,
+main.bh-storefront .bh-checkout-dialog select,
+main.bh-storefront .bh-checkout-dialog textarea {
+  background:#FFFFFF!important; color:#30241E!important; border:1px solid #DCCFC2!important;
+}
+main.bh-storefront .bh-cart-drawer button[class*="bg-[#f5c542]"],
+main.bh-storefront .bh-checkout-dialog button[class*="bg-[#f5c542]"],
+main.bh-storefront .bh-checkout-dialog button[class*="bg-[#E76F32]"] {
+  background:#B44732!important; color:#FFFFFF!important; border-color:#B44732!important;
+}
+main.bh-storefront .bh-cart-summary { background:#FAF7F2!important; border-color:#E7DDD1!important; }
+main.bh-storefront .bh-cart-summary button { background:#B44732!important; color:#FFFFFF!important; }
+main.bh-storefront .bh-cart-item { background:#FFFFFF!important; color:#30241E!important; border-color:#E7DDD1!important; }
+main.bh-storefront .bh-cart-item [class*="text-white"] { color:#30241E!important; }
+
+/* Mobile navigation cards and branch selector */
+main.bh-storefront #bh-mobile-menu {
+  background:#FFFFFF!important; background-color:#FFFFFF!important; color:#30241E!important;
+  border-color:#E7DDD1!important; padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;
+}
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(2),
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(3) {
+  background:#FAF7F2!important; background-image:none!important; border:1px solid #E7DDD1!important;
+  color:#30241E!important; box-shadow:0 4px 14px rgba(48,36,30,.04)!important;
+}
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(2) p,
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(3) p { color:#6F6258!important; }
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(2) p:first-child,
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(2) p:nth-child(2),
+main.bh-storefront #bh-mobile-menu>div:nth-of-type(3) p:nth-child(2) { color:#30241E!important; }
+main.bh-storefront #bh-mobile-menu nav button,
+main.bh-storefront #bh-mobile-menu nav a { color:#40332B!important; }
+main.bh-storefront #bh-mobile-menu nav button:hover,
+main.bh-storefront #bh-mobile-menu nav a:hover { background:#F8EEE8!important; }
+main.bh-storefront #bh-mobile-menu>div:first-child { border-color:#E7DDD1!important; }
+main.bh-storefront #bh-mobile-menu>div:first-child p { color:#76685D!important; }
+main.bh-storefront #bh-mobile-menu>div:first-child button { background:#F8F3ED!important; color:#40332B!important; border-color:#E7DDD1!important; }
+
+/* Account and sign-in surfaces embedded in checkout */
+.bh-account,.bh-account-panel,.bh-account .bh-account-panel { background:#FFFFFF!important; color:#30241E!important; }
+.bh-account-security { background:#F8F3ED!important; border:1px solid #E7DDD1!important; border-radius:12px!important; padding:12px 14px!important; }
+.bh-account-security span { color:#76685D!important; }
+.bh-account [class*="bg-[#1B1B1F]"],
+.bh-account [class*="bg-[#141417]"] { background:#F8F3ED!important; color:#30241E!important; }
+.bh-account [class*="border-white/10"] { border-color:#E7DDD1!important; }
+.bh-account [class*="text-[#F6F3EC]"],
+.bh-account [class*="text-white"] { color:#30241E!important; }
+.bh-account .bh-field { background:#FFFFFF!important; }
+.bh-account .bh-field input { background:transparent!important; border:0!important; color:#30241E!important; }
+main.bh-storefront .bh-checkout-dialog section { background:#FAF7F2!important; border-color:#E7DDD1!important; }
+main.bh-storefront .bh-checkout-dialog section p,
+main.bh-storefront .bh-checkout-dialog section label { color:#514238!important; }
+main.bh-storefront .bh-checkout-dialog section [class*="text-white"],
+main.bh-storefront .bh-checkout-dialog section [class*="text-[#e9e2d2]"] { color:#30241E!important; }
+main.bh-storefront .bh-checkout-dialog .bh-checkout-auth-note { background:#F8F3ED!important; color:#76685D!important; }
+
+/* PWA install strip: compact, aligned and non-blocking */
+.bh-pwa-banner {
+  min-height:58px!important; padding:8px 12px!important; gap:10px!important;
+  background:#FFFFFF!important; color:#30241E!important; border:1px solid #E7DDD1!important;
+  box-shadow:0 8px 24px rgba(48,36,30,.10)!important; border-radius:14px!important;
+}
+.bh-pwa-banner-copy strong { color:#30241E!important; font-size:12px!important; }
+.bh-pwa-banner-copy span { color:#76685D!important; font-size:10px!important; }
+.bh-pwa-app-icon { width:38px!important; height:38px!important; flex:0 0 38px!important; }
+.bh-pwa-primary { background:#B44732!important; color:#FFFFFF!important; border-radius:10px!important; padding:9px 11px!important; font-size:10px!important; }
+.bh-pwa-close { margin-inline-start:auto!important; color:#76685D!important; background:#F8F3ED!important; border-radius:999px!important; }
+.bh-pwa-sheet { background:#FFFFFF!important; color:#30241E!important; border-color:#E7DDD1!important; }
+.bh-pwa-sheet p,.bh-pwa-steps p { color:#76685D!important; }
+
+@media(max-width:640px) {
+  .bh-pwa-banner { width:calc(100% - 16px)!important; margin:8px auto!important; min-height:52px!important; }
+  .bh-pwa-banner-copy { min-width:0!important; flex:1 1 auto!important; }
+  .bh-pwa-banner-copy span { display:none!important; }
+  .bh-pwa-primary { white-space:nowrap!important; }
+  main.bh-storefront .bh-cart-drawer { padding-bottom:env(safe-area-inset-bottom)!important; }
+  main.bh-storefront .bh-checkout-dialog { padding-bottom:calc(18px + env(safe-area-inset-bottom))!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  main.bh-storefront .bh-product-favorite { transition:none!important; }
+}

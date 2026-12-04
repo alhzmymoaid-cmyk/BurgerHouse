@@ -1,0 +1,135 @@
+/* BURGER HOUSE — cross-route experience system
+   Final layer for customer account, order history, tracking, staff and admin surfaces.
+   UI-only: authorization, API contracts, pricing and order transitions remain unchanged. */
+:root{
+  --bh-ui-bg:#F5F2ED;--bh-ui-paper:#FFFFFF;--bh-ui-card:#FFFEFC;
+  --bh-ui-ink:#29241F;--bh-ui-muted:#746A60;--bh-ui-line:#E7DED3;
+  --bh-ui-red:#B9362B;--bh-ui-red-dark:#922A22;--bh-ui-gold:#C18A43;
+  --bh-ui-green:#28734E;--bh-ui-shadow:0 12px 34px rgba(45,32,22,.07);
+}
+html,body{scrollbar-color:#CFC3B5 #F5F2ED}
+body:has(.bh-account),body:has(.bh-orders),body:has(.bh-owner-shell),
+body:has(.bh-staff-shell),body:has(.bh-superadmin),body:has(.bh-catalog-studio){
+ background:var(--bh-ui-bg)!important;color:var(--bh-ui-ink)!important;color-scheme:light!important
+}
+.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio{
+ min-height:100svh!important;background:var(--bh-ui-bg)!important;color:var(--bh-ui-ink)!important;
+ font-family:"IBM Plex Sans Arabic","Cairo",sans-serif!important
+}
+.bh-account :is(h1,h2,h3,h4,b,strong,label),.bh-orders :is(h1,h2,h3,h4,b,strong),
+.bh-owner-shell :is(h1,h2,h3,h4,b,strong),.bh-staff-shell :is(h1,h2,h3,h4,b,strong),
+.bh-superadmin :is(h1,h2,h3,h4,b,strong),.bh-catalog-studio :is(h1,h2,h3,h4,b,strong){color:var(--bh-ui-ink)}
+.bh-account :is(p,small),.bh-orders :is(p,small),.bh-owner-shell :is(p,small),
+.bh-staff-shell :is(p,small),.bh-superadmin :is(p,small),.bh-catalog-studio :is(p,small){color:var(--bh-ui-muted)}
+/* Customer identity and authentication */
+.bh-account{padding:clamp(18px,4vw,54px)!important}
+.bh-account-topline{max-width:1180px!important;margin-inline:auto!important;border-color:var(--bh-ui-line)!important}
+.bh-account-brand{color:var(--bh-ui-ink)!important}
+.bh-account-layout{max-width:1180px!important;gap:clamp(22px,4vw,56px)!important}
+.bh-account-visual{border-radius:26px!important;overflow:hidden!important;box-shadow:var(--bh-ui-shadow)!important}
+.bh-account-panel{background:var(--bh-ui-paper)!important;color:var(--bh-ui-ink)!important;border:1px solid var(--bh-ui-line)!important;border-radius:26px!important;box-shadow:var(--bh-ui-shadow)!important;padding:clamp(22px,4vw,42px)!important}
+.bh-account-form-head h1,.bh-account-form-head h2{color:var(--bh-ui-ink)!important}
+.bh-account-icon{background:#FBEDEA!important;color:var(--bh-ui-red)!important;border:1px solid #F1D4CE!important}
+.bh-account-label{color:#4B4037!important;font-weight:800!important}
+.bh-account .bh-field,.bh-account input,.bh-account select,.bh-account textarea{
+ min-height:48px!important;background:#FFFEFC!important;color:var(--bh-ui-ink)!important;
+ border:1px solid #DCD1C5!important;border-radius:12px!important;box-shadow:none!important
+}
+.bh-account .bh-field:focus,.bh-account input:focus,.bh-account select:focus,.bh-account textarea:focus{
+ border-color:var(--bh-ui-red)!important;box-shadow:0 0 0 4px rgba(185,54,43,.09)!important
+}
+.bh-account input::placeholder,.bh-account textarea::placeholder{color:#A09488!important;opacity:1}
+.bh-account .bh-account-submit{min-height:52px!important;border-radius:13px!important;background:var(--bh-ui-red)!important;color:#fff!important;font-weight:900!important;box-shadow:0 9px 20px rgba(185,54,43,.16)!important}
+.bh-account .bh-account-submit:hover{background:var(--bh-ui-red-dark)!important;transform:translateY(-1px)}
+.bh-account .bh-account-security{border:1px solid #DDE9DF!important;background:#F2F8F2!important;color:#286342!important;border-radius:13px!important}
+.bh-account .bh-account-notice,.bh-account .bh-account-alert{border-radius:12px!important}
+.bh-account a{color:var(--bh-ui-red)!important}
+/* Order history and live tracking */
+.bh-orders{padding-bottom:40px!important}
+.bh-orders>header{background:rgba(255,255,255,.94)!important;border-color:var(--bh-ui-line)!important;box-shadow:0 4px 18px rgba(45,32,22,.045)!important}
+.bh-orders>header :is(a,p,span){color:var(--bh-ui-muted)}
+.bh-orders>header :is(h1,h2,b){color:var(--bh-ui-ink)!important}
+.bh-orders :is(article,.bh-order-status-banner){background:var(--bh-ui-paper)!important;color:var(--bh-ui-ink)!important;border:1px solid var(--bh-ui-line)!important;border-radius:19px!important;box-shadow:0 7px 22px rgba(45,32,22,.045)!important}
+.bh-orders [class*="bg-[#141417]"],.bh-orders [class*="bg-[#1B1B1F]"]{background:#F8F5F0!important;border-color:var(--bh-ui-line)!important}
+.bh-orders [class*="text-[#F2B705]"],.bh-orders [class*="text-[#F5B800]"]{color:var(--bh-ui-red)!important}
+.bh-orders [class*="text-[#9E9BA3]"]{color:var(--bh-ui-muted)!important}
+.bh-orders [class*="border-white/10"]{border-color:var(--bh-ui-line)!important}
+.bh-orders input,.bh-orders select,.bh-orders textarea{
+ background:#fff!important;color:var(--bh-ui-ink)!important;border:1px solid #DCD1C5!important;border-radius:11px!important
+}
+.bh-orders button[class*="bg-[#F2B705]"],.bh-orders a[class*="bg-[#F2B705]"]{
+ background:var(--bh-ui-red)!important;color:#fff!important;border-radius:11px!important
+}
+.bh-orders .bh-order-status-banner{background:#FFF9F1!important;border-color:#EEDFCB!important}
+/* Staff kitchen display: readable neutral work surface */
+.bh-staff-shell{padding:clamp(12px,2vw,28px)!important}
+.bh-staff-shell .bh-kds-header{background:linear-gradient(120deg,#302A25,#4B3B30)!important;border:1px solid #5A4838!important;border-radius:22px!important;box-shadow:0 12px 30px rgba(45,32,22,.13)!important}
+.bh-staff-shell .bh-kds-header :is(h1,h2,b){color:#fff!important}
+.bh-staff-shell .bh-kds-header :is(p,small,span){color:#E8DCCE!important}
+.bh-staff-shell .bh-kds-header input{background:#fff!important;color:var(--bh-ui-ink)!important;border:1px solid #D8CBBE!important}
+.bh-staff-shell .bh-kds-stats>div,.bh-staff-shell .bh-staff-order-card,
+.bh-staff-shell .bh-staff-order-card details{background:#fff!important;color:var(--bh-ui-ink)!important;border:1px solid var(--bh-ui-line)!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(45,32,22,.045)!important}
+.bh-staff-shell .bh-staff-order-card>div:first-child{background:#F7F2EB!important;border-color:var(--bh-ui-line)!important}
+.bh-staff-shell .bh-staff-order-card :is(h1,h2,h3,b,strong,p){color:var(--bh-ui-ink)}
+.bh-staff-shell .bh-staff-order-card [class*="text-[#9E9BA3]"],
+.bh-staff-shell .bh-staff-order-card [class*="text-[#969083]"],
+.bh-staff-shell .bh-staff-order-card [class*="text-[#80796d]"]{color:var(--bh-ui-muted)!important}
+.bh-staff-shell .bh-kds-filters button{border-radius:999px!important;min-height:40px!important}
+.bh-staff-shell .bh-kds-filters button[aria-pressed="true"]{background:#302A25!important;color:#fff!important;border-color:#302A25!important}
+.bh-staff-shell input,.bh-staff-shell select,.bh-staff-shell textarea{background:#fff!important;color:var(--bh-ui-ink)!important;border:1px solid #DCD1C5!important;border-radius:10px!important}
+/* Owner and catalog administration */
+.bh-owner-shell,.bh-catalog-studio{padding:clamp(14px,2.4vw,34px)!important}
+.bh-owner-shell>header,.bh-superadmin>header{background:linear-gradient(115deg,#302A25,#4B3B30)!important;color:#fff!important;border:0!important;border-radius:20px!important;padding:20px!important;box-shadow:0 12px 28px rgba(45,32,22,.12)!important}
+.bh-owner-shell>header :is(h1,h2,h3,b,strong){color:#fff!important}
+.bh-owner-shell>header :is(p,span){color:#E8DCCE!important}
+.bh-owner-shell [class*="bg-[#0B0A09]"],.bh-owner-shell [class*="bg-[#141210]"],
+.bh-owner-shell [class*="bg-[#171512]"],.bh-owner-shell [class*="bg-[#16161A]"],
+.bh-catalog-studio [class*="bg-[#0A0A0C]"],.bh-catalog-studio [class*="bg-[#16161A]"]{
+ background:#fff!important;color:var(--bh-ui-ink)!important;border-color:var(--bh-ui-line)!important
+}
+.bh-owner-shell [class*="text-white"],.bh-catalog-studio [class*="text-white"],
+.bh-owner-shell [class*="text-[#F5EFE6]"],.bh-catalog-studio [class*="text-[#F6F3EC]"]{color:var(--bh-ui-ink)!important}
+.bh-owner-shell [class*="text-[#9E9488]"],.bh-owner-shell [class*="text-[#C4C4CC]"],
+.bh-catalog-studio [class*="text-[#D4D4D8]"]{color:var(--bh-ui-muted)!important}
+.bh-owner-shell [class*="border-white"],.bh-catalog-studio [class*="border-white"]{border-color:var(--bh-ui-line)!important}
+.bh-owner-shell input,.bh-owner-shell select,.bh-owner-shell textarea,
+.bh-catalog-studio input,.bh-catalog-studio select,.bh-catalog-studio textarea{
+ background:#fff!important;color:var(--bh-ui-ink)!important;border:1px solid #DCD1C5!important;border-radius:10px!important
+}
+.bh-owner-shell button[class*="bg-[#F5B800]"],.bh-owner-shell a[class*="bg-[#F5B800]"],
+.bh-catalog-studio button[class*="bg-[#F5B800]"]{background:var(--bh-ui-red)!important;color:#fff!important}
+.bh-owner-shell img{border-radius:10px}
+/* Sovereign administration remains visually distinct but light and legible. */
+.bh-superadmin{padding:clamp(14px,2.4vw,34px)!important}
+.bh-superadmin>header{margin-bottom:22px}
+.bh-superadmin section>div,.bh-superadmin article{border-color:var(--bh-ui-line)!important}
+.bh-superadmin [class*="bg-[#141417]"],.bh-superadmin [class*="bg-[#1B1B1F]"]{
+ background:#fff!important;color:var(--bh-ui-ink)!important;border-color:var(--bh-ui-line)!important;box-shadow:0 6px 20px rgba(45,32,22,.045)!important
+}
+.bh-superadmin [class*="text-[#F6F3EC]"],.bh-superadmin [class*="text-[#E4E4E7]"]{color:var(--bh-ui-ink)!important}
+.bh-superadmin [class*="text-[#9E9BA3]"],.bh-superadmin [class*="text-[#A1A1AA]"]{color:var(--bh-ui-muted)!important}
+.bh-superadmin [class*="border-white"]{border-color:var(--bh-ui-line)!important}
+.bh-superadmin input,.bh-superadmin select,.bh-superadmin textarea{background:#fff!important;color:var(--bh-ui-ink)!important;border:1px solid #DCD1C5!important;border-radius:10px!important}
+.bh-superadmin button[class*="bg-[#F2B705]"],.bh-superadmin a[class*="bg-[#F2B705]"]{background:var(--bh-ui-red)!important;color:#fff!important}
+.bh-superadmin>main{background:transparent!important}
+:where(.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio) button,
+:where(.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio) a{
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease
+}
+:where(.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio) :focus-visible{
+ outline:3px solid rgba(185,54,43,.35)!important;outline-offset:2px!important
+}
+@media(max-width:760px){
+ .bh-account-layout{grid-template-columns:1fr!important}
+ .bh-account-visual{min-height:230px!important}
+ .bh-account-panel{padding:22px!important;border-radius:19px!important}
+ .bh-orders{padding-bottom:24px!important}
+ .bh-staff-shell .bh-kds-header{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ :where(.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio) *,
+ :where(.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio) *:before,
+ :where(.bh-account,.bh-orders,.bh-owner-shell,.bh-staff-shell,.bh-superadmin,.bh-catalog-studio) *:after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important
+ }
+}

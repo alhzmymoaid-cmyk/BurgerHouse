@@ -1318,3 +1318,19 @@ main.bh-storefront .bh-checkout-dialog .bh-checkout-auth-note { background:#F8F3
 @media(prefers-reduced-motion:reduce) {
   main.bh-storefront .bh-product-favorite { transition:none!important; }
 }
+
+
+/* Source-level storefront correction: enforce light product cards and cart surfaces. */
+main.bh-storefront #menu-section .bh-v2-product-card{background:#FFFFFF!important;color:#18181B!important;border:1px solid #E5E7EB!important;}
+main.bh-storefront #menu-section .bh-v2-product-info{background:#FFFFFF!important;color:#18181B!important;}
+main.bh-storefront #menu-section .bh-v2-product-photo{background:#FAF7F2!important;}
+main.bh-storefront #menu-section .bh-v2-product-title h4{color:#18181B!important;}
+main.bh-storefront #menu-section .bh-product-favorite{background:transparent!important;color:#737373!important;border:0!important;box-shadow:none!important;}
+main.bh-storefront #menu-section .bh-product-favorite svg{fill:none!important;stroke:currentColor!important;}
+main.bh-storefront #menu-section .bh-product-favorite.is-favorite{color:#EF4444!important;}
+main.bh-storefront #menu-section .bh-product-favorite.is-favorite svg{fill:#EF4444!important;stroke:#EF4444!important;}
+main.bh-storefront .bh-cart-drawer{background:#FFFFFF!important;color:#18181B!important;}
+main.bh-storefront .bh-cart-drawer>div:first-child{background:#FAF7F2!important;}
+main.bh-storefront .bh-cart-drawer h2,main.bh-storefront .bh-cart-drawer h3{color:#18181B!important;}
+main.bh-storefront .bh-cart-drawer p{color:#525252!important;}
+main.bh-storefront .bh-cart-item,main.bh-storefront .bh-cart-summary{background:#FFFFFF!important;color:#18181B!important;border-color:#E5E7EB!important;}

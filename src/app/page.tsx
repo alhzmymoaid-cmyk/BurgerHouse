@@ -80,6 +80,7 @@ export default function StorefrontPage() {
   const [orderError, setOrderError] = useState('');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [favoriteBusy, setFavoriteBusy] = useState<string | null>(null);
+  const [favoriteToast, setFavoriteToast] = useState('');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [couponCode, setCouponCode] = useState('');
   const [couponPreview, setCouponPreview] = useState<any>(null);
@@ -208,6 +209,8 @@ export default function StorefrontPage() {
       });
       if (!response.ok) throw new Error('تعذر تحديث المفضلة. حاول مرة أخرى.');
       setFavoriteIds(current => removing ? current.filter(id => id !== productId) : [...current, productId]);
+      setFavoriteToast(removing ? 'تمت إزالة الصنف من المفضلة' : 'تمت الإضافة إلى المفضلة');
+      window.setTimeout(() => setFavoriteToast(''), 2600);
     } catch (error: any) { setOrderError(error.message || 'تعذر تحديث المفضلة'); }
     finally { setFavoriteBusy(null); }
   };
@@ -548,6 +551,9 @@ export default function StorefrontPage() {
                 <button type="button" onClick={() => { setActiveView('branches'); setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex min-h-12 w-full items-center justify-between rounded-xl px-3 text-sm font-bold hover:bg-[#20231d]">
                   <span className="flex items-center gap-3"><MapPin size={17} className="text-[#ffc82c]" /> فروعنا ومواقع الاستلام</span><ArrowLeft size={15} className="text-[#777b69]" />
                 </button>
+                <button type="button" onClick={() => { setShowFavoritesOnly(true); setActiveView('menu'); setMobileMenuOpen(false); window.setTimeout(() => document.getElementById('menu-section')?.scrollIntoView({ behavior: 'smooth' }), 120); }} className="flex min-h-12 w-full items-center justify-between rounded-xl px-3 text-sm font-bold hover:bg-[#20231d]">
+                  <span className="flex items-center gap-3"><Heart size={17} className="text-rose-500" /> المفضلة <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs text-rose-600">{favoriteIds.length}</span></span><ArrowLeft size={15} className="text-[#777b69]" />
+                </button>
                 <a href="/account/orders" className="flex min-h-12 items-center justify-between rounded-xl px-3 text-sm font-bold hover:bg-[#20231d]">
                   <span className="flex items-center gap-3"><PackageCheck size={17} className="text-[#ffc82c]" /> طلباتي وتتبع الطلب</span><ArrowLeft size={15} className="text-[#777b69]" />
                 </a>
@@ -659,7 +665,7 @@ export default function StorefrontPage() {
                       {product.is_featured && <span className="bh-v2-product-tag">اختيار البيت</span>}
                     </button>
                     <div className="bh-v2-product-info">
-                      <div className="mb-2 flex justify-end"><button type="button" onClick={()=>void toggleFavorite(product.id)} disabled={favoriteBusy===product.id} aria-label={favoriteIds.includes(product.id)?'إزالة من المفضلة':'إضافة إلى المفضلة'} className="bh-product-favorite inline-flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-50"><Heart size={17} fill={favoriteIds.includes(product.id)?'currentColor':'none'}/></button></div>
+                      <div className="mb-2 flex justify-end"><button type="button" onClick={()=>void toggleFavorite(product.id)} disabled={favoriteBusy===product.id} aria-label={favoriteIds.includes(product.id)?'إزالة من المفضلة':'إضافة إلى المفضلة'} className={`bh-product-favorite inline-flex h-10 w-10 items-center justify-center rounded-full disabled:opacity-50 ${favoriteIds.includes(product.id) ? "is-favorite" : ""}`} aria-pressed={favoriteIds.includes(product.id)}><Heart size={17} fill={favoriteIds.includes(product.id)?'currentColor':'none'}/></button></div>
                       <div className="bh-v2-product-title"><h4>{product.name_ar}</h4><span>{money(Number(override?.custom_base_price ?? product.base_price))} <small>ر.س</small></span></div>
                       <p>{product.description_ar}</p>
                       <div className="bh-v2-product-bottom">
@@ -714,6 +720,8 @@ export default function StorefrontPage() {
           </div>
         </div>
       </div>}
+
+      {favoriteToast && <div role="status" aria-live="polite" className="bh-favorite-toast fixed bottom-5 left-1/2 z-[150] -translate-x-1/2 rounded-full px-5 py-3 text-sm font-bold shadow-xl"><Heart size={17} fill="currentColor"/> {favoriteToast}</div>}
 
       {cartOpen && <div className="bh-cart-overlay fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm" onClick={()=>setCartOpen(false)}><aside className="bh-cart-drawer absolute right-0 top-0 flex h-full w-full max-w-[480px] flex-col bg-[#171713] text-[#f7f3e9] shadow-2xl" onClick={(e)=>e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5 sm:px-6"><div><span className="text-[10px] font-black tracking-[.18em] text-[#f5c542]">YOUR ORDER</span><div className="mt-1 text-xl font-black text-white">سلة طلبك <span className="mr-1 text-sm font-semibold text-[#aaa493]">({cartCount})</span></div></div><button onClick={()=>setCartOpen(false)} aria-label="إغلاق السلة" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5"><X/></button></div>

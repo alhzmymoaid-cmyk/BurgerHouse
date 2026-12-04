@@ -1107,3 +1107,76 @@ main.bh-storefront #menu-section .space-y-14>section>div:first-child>div>div {
   font-size:11px!important;border-radius:11px!important;
  }
 }
+
+
+/* Customer favorites interaction + unified responsive product typography */
+main.bh-storefront #menu-section .bh-v2-product-title h4 {
+ color:#241A16!important;font-weight:900!important;text-shadow:none!important;
+}
+main.bh-storefront #menu-section .bh-v2-product-info>p {
+ color:#51443B!important;font-weight:500!important;
+}
+main.bh-storefront #menu-section .bh-product-favorite {
+ background:transparent!important;background-color:transparent!important;
+ color:#DC3545!important;border:0!important;box-shadow:none!important;
+}
+main.bh-storefront #menu-section .bh-product-favorite svg {
+ color:#DC3545!important;stroke:#DC3545!important;fill:transparent!important;
+ transition:fill .18s ease,transform .18s ease!important;
+}
+main.bh-storefront #menu-section .bh-product-favorite.is-favorite svg {
+ fill:#DC3545!important;stroke:#DC3545!important;
+}
+main.bh-storefront #menu-section .bh-product-favorite:active svg {transform:scale(1.18)!important;}
+.bh-favorite-toast {
+ display:flex!important;align-items:center!important;gap:9px!important;
+ background:#241A16!important;color:#fff!important;
+ border:1px solid rgba(220,53,69,.35)!important;
+ box-shadow:0 14px 40px rgba(36,26,22,.22)!important;
+ animation:bh-fav-toast-in .22s ease-out both!important;
+}
+@keyframes bh-fav-toast-in {from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Shared warm, high-contrast design system for account and operations surfaces */
+:root {
+ --bh-app-bg:#F5F1EB;--bh-app-surface:#FFFFFF;--bh-app-card:#FFFEFC;
+ --bh-app-ink:#2B211C;--bh-app-muted:#71645A;--bh-app-line:#E6DCD1;
+ --bh-app-accent:#B44732;--bh-app-highlight:#F3BD2F;
+}
+.bh-owner-shell,.bh-catalog-studio,.bh-admin-shell,.bh-staff-shell,
+main:has(> .bh-account-page),main:has(> .bh-auth-page) {
+ background:var(--bh-app-bg)!important;color:var(--bh-app-ink)!important;
+}
+.bh-owner-shell,.bh-owner-shell *,.bh-catalog-studio,.bh-catalog-studio *,
+.bh-admin-shell,.bh-admin-shell *,.bh-staff-shell,.bh-staff-shell * {
+ --tw-text-opacity:1;
+}
+.bh-owner-shell [class*="bg-[#0B0A09]"],.bh-owner-shell [class*="bg-[#0A0A0C]"],
+.bh-owner-shell [class*="bg-[#16161A]"],.bh-owner-shell [class*="bg-[#151519]"],
+.bh-catalog-studio [class*="bg-[#0A0A0C]"],.bh-catalog-studio [class*="bg-[#16161A]"],
+.bh-staff-shell [class*="bg-[#0A0A0C]"],.bh-staff-shell [class*="bg-[#16161A]"] {
+ background:#FFFFFF!important;color:#2B211C!important;border-color:#E6DCD1!important;
+}
+.bh-owner-shell [class*="text-[#F5EFE6]"],.bh-owner-shell [class*="text-white"],
+.bh-catalog-studio [class*="text-[#F6F3EC]"],.bh-catalog-studio [class*="text-white"],
+.bh-staff-shell [class*="text-white"] { color:#2B211C!important; }
+.bh-owner-shell [class*="text-[#9E9BA3]"],.bh-owner-shell [class*="text-[#D4D4D8]"],
+.bh-catalog-studio [class*="text-[#D4D4D8]"],.bh-staff-shell [class*="text-[#9E9BA3]"] { color:#71645A!important; }
+.bh-owner-shell [class*="border-white"],.bh-staff-shell [class*="border-white"],
+.bh-catalog-studio [class*="border-white"] { border-color:#E6DCD1!important; }
+.bh-owner-shell button[class*="bg-[#F5B800]"],.bh-owner-shell a[class*="bg-[#F5B800]"],
+.bh-staff-shell button[class*="bg-[#F5B800]"],.bh-staff-shell a[class*="bg-[#F5B800]"] {
+ background:#B44732!important;color:#fff!important;
+}
+.bh-owner-shell input,.bh-owner-shell select,.bh-owner-shell textarea,
+.bh-staff-shell input,.bh-staff-shell select,.bh-staff-shell textarea,
+.bh-catalog-studio input,.bh-catalog-studio select,.bh-catalog-studio textarea {
+ background:#fff!important;color:#2B211C!important;border-color:#DCCFC2!important;
+}
+.bh-owner-shell input::placeholder,.bh-staff-shell input::placeholder,
+.bh-catalog-studio input::placeholder { color:#95877B!important; }
+.bh-owner-shell article,.bh-staff-shell article,.bh-catalog-studio article {
+ border-color:#E6DCD1!important;box-shadow:0 5px 18px rgba(57,39,27,.045)!important;
+}
+.bh-owner-shell a:hover,.bh-staff-shell a:hover { color:#B44732!important; }
+@media(prefers-reduced-motion:reduce){.bh-favorite-toast{animation:none!important;}}

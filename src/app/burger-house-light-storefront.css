@@ -966,3 +966,69 @@ main.bh-storefront .bh-product-skeleton { background:#E8DED2!important; }
 @media(prefers-reduced-motion:reduce) {
  .bh-storefront .bh-product-overlay,.bh-storefront .bh-product-dialog { animation:none!important; }
 }
+
+
+/* Targeted correction for the exact menu list shown to the customer */
+main.bh-storefront #menu-section,
+main.bh-storefront #menu-section>div,
+main.bh-storefront #menu-section .space-y-14,
+main.bh-storefront #menu-section .space-y-14>section {
+  background:#F5F0E8!important;
+  background-color:#F5F0E8!important;
+}
+main.bh-storefront #menu-section .space-y-14>section>div:first-child {
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#30241E!important;
+  border-color:#E5DACE!important;
+}
+main.bh-storefront #menu-section .space-y-14>section>div:first-child h3 {
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#30241E!important;
+}
+main.bh-storefront #menu-section .bh-v2-product-grid {
+  background:transparent!important;
+  background-color:transparent!important;
+}
+main.bh-storefront #menu-section .bh-v2-product-card,
+main.bh-storefront #menu-section article.bh-v2-product-card {
+  background:#FFFEFC!important;
+  background-color:#FFFEFC!important;
+  color:#30241E!important;
+  border:1px solid #E6DCD0!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+  box-shadow:0 8px 24px rgba(57,39,27,.065)!important;
+}
+main.bh-storefront #menu-section .bh-v2-product-photo {
+  background:#E9DFD3!important;
+  background-color:#E9DFD3!important;
+}
+main.bh-storefront #menu-section .bh-v2-product-info,
+main.bh-storefront #menu-section article.bh-v2-product-card>.bh-v2-product-info {
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  background:#FFFEFC!important;
+  background-color:#FFFEFC!important;
+  color:#30241E!important;
+  padding:17px!important;
+}
+main.bh-storefront #menu-section .bh-v2-product-info h4,
+main.bh-storefront #menu-section .bh-v2-product-title h4 { color:#30241E!important; }
+main.bh-storefront #menu-section .bh-v2-product-info p { color:#76685D!important; }
+main.bh-storefront #menu-section .bh-v2-product-title>span { color:#B44732!important; }
+main.bh-storefront #menu-section .bh-v2-product-bottom>span { color:#76685D!important; }
+main.bh-storefront #menu-section .bh-v2-product-bottom>button {
+  background:#B44732!important; background-color:#B44732!important;
+  color:#fff!important; border-color:#B44732!important;
+}
+main.bh-storefront #menu-section .bh-product-favorite {
+  background:#F8EEE8!important; background-color:#F8EEE8!important;
+  color:#B44732!important; border-color:#E8D3C9!important;
+}
+main.bh-storefront #menu-section [class*="bg-[#17191B]"],
+main.bh-storefront #menu-section [class*="bg-[#16161A]"] {
+  background:#FFFEFC!important; color:#55463B!important;
+}

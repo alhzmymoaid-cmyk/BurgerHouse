@@ -96,3 +96,101 @@
   .bh-storefront .bh-v2-product-grid { gap:18px!important; }
   .bh-storefront .bh-v2-product-card { padding:12px!important; }
 }
+
+
+/* Full-page light pass — explicitly neutralise legacy dark Tailwind surfaces. */
+body:has(.bh-storefront) {
+  background:#FAF8F4!important;
+  color:#252321!important;
+  color-scheme:light!important;
+}
+body:has(.bh-storefront) .bh-storefront {
+  min-height:100vh;
+  background:#FAF8F4!important;
+  color:#252321!important;
+}
+.bh-storefront .bh-promo-section,
+.bh-storefront #menu-section,
+.bh-storefront .bh-branch-picker,
+.bh-storefront .bh-v2-hero,
+.bh-storefront .bh-v2-promise-strip {
+  background-color:#FAF8F4!important;
+  color:#252321!important;
+}
+.bh-storefront .bh-promo-section {
+  padding-top:34px!important;
+  padding-bottom:30px!important;
+}
+.bh-storefront .bh-promo-section h2,
+.bh-storefront .bh-promo-section .text-\[10px\],
+.bh-storefront .bh-promo-section span,
+.bh-storefront .bh-promo-section p {
+  color:#6F675E!important;
+}
+.bh-storefront .bh-promo-section h2 { color:#252321!important; }
+.bh-storefront .bh-promo-rail { padding-inline:2px; }
+.bh-storefront .bh-promo-card {
+  background:#FFFFFF!important;
+  border:1px solid #EEEAE3!important;
+  box-shadow:0 8px 24px rgba(38,31,24,.07)!important;
+  border-radius:18px!important;
+}
+.bh-storefront .bh-promo-card img { display:block; }
+.bh-storefront .bh-category-rail {
+  background:rgba(255,255,255,.96)!important;
+  color:#252321!important;
+  border-color:#EEEAE3!important;
+  box-shadow:0 8px 20px rgba(38,31,24,.055)!important;
+}
+.bh-storefront .bh-category-rail button {
+  background:#F4F0E9!important;
+  color:#514B43!important;
+  border:1px solid #E7E0D6!important;
+  border-radius:999px!important;
+}
+.bh-storefront .bh-category-rail button.is-active,
+.bh-storefront .bh-category-rail button[aria-pressed="true"] {
+  background:#D94B3D!important;
+  color:#FFFFFF!important;
+  border-color:#D94B3D!important;
+  box-shadow:0 5px 14px rgba(217,75,61,.18)!important;
+}
+.bh-storefront #menu-section .bh-product-skeleton {
+  background:linear-gradient(100deg,#F0ECE5 20%,#F8F5EF 38%,#F0ECE5 58%)!important;
+  border:1px solid #EEEAE3!important;
+}
+.bh-storefront #menu-section [class*="text-[#F2B705]"],
+.bh-storefront #menu-section [class*="text-[#9E9BA3]"] { color:#8A8177!important; }
+.bh-storefront #menu-section [class*="border-white"] { border-color:#EEEAE3!important; }
+.bh-storefront #menu-section [class*="bg-[#09090B]"],
+.bh-storefront #menu-section [class*="bg-[#16161A]"] { background:#FFFFFF!important; }
+.bh-storefront footer {
+  background:#F1ECE4!important;
+  color:#514B43!important;
+  border-top:1px solid #E7E0D6!important;
+}
+.bh-storefront footer * { border-color:#E2DBD1!important; }
+.bh-storefront footer .text-white,
+.bh-storefront footer [class*="text-white"] { color:#252321!important; }
+.bh-storefront footer [class*="text-[#d6d0c5]"],
+.bh-storefront footer [class*="text-[#aaa397]"],
+.bh-storefront footer [class*="text-[#827d73]"],
+.bh-storefront footer [class*="text-[#c5a27e]"] { color:#716A60!important; }
+.bh-storefront footer [class*="border-white"] { border-color:#DED6CA!important; }
+.bh-storefront footer a { color:#B94335!important; }
+.bh-storefront .bh-v2-product-card,
+.bh-storefront .bh-branch-card,
+.bh-storefront .bh-product-dialog,
+.bh-storefront .bh-cart-drawer,
+.bh-storefront .bh-checkout-dialog {
+  color:#252321!important;
+}
+.bh-storefront .bh-v2-product-card [class*="text-white"],
+.bh-storefront .bh-v2-product-card [class*="text-[#F6F3EC]"] { color:#252321!important; }
+.bh-storefront .bh-v2-product-card [class*="bg-[#09090B]"],
+.bh-storefront .bh-v2-product-card [class*="bg-[#16161A]"] { background:#F4F0E9!important; }
+@media(max-width:767px) {
+  .bh-storefront .bh-promo-card { width:min(84vw,360px)!important; height:190px!important; }
+  .bh-storefront .bh-category-rail { top:calc(66px + env(safe-area-inset-top))!important; }
+  .bh-storefront footer { padding-bottom:calc(16px + env(safe-area-inset-bottom)); }
+}

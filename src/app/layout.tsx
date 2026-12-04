@@ -6,6 +6,7 @@ import './burger-house-dark-overrides.css';
 import './burger-house-premium.css';
 import './burger-house-light-storefront.css';
 import './burger-house-experience.css';
+import './burger-house-storefront-final.css';
 import SmartPwaInstallBanner from '@/components/install-prompt';
 
 export const viewport: Viewport = { themeColor: '#FAF7F1', colorScheme: 'light', viewportFit: 'cover' };

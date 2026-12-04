@@ -650,7 +650,7 @@ export default function StorefrontPage() {
             {categories.map((category)=> <button type="button" key={category.id} data-category-id={category.id} aria-pressed={activeCategory===category.id} onClick={()=>setActiveCategory(category.id)} className={activeCategory===category.id?'is-active whitespace-nowrap rounded-xl border px-5 py-3 text-xs font-bold transition-all duration-200':'whitespace-nowrap rounded-xl border px-5 py-3 text-xs font-bold transition-all duration-200'}>{category.name_ar}</button>)}
           </div>
 
-          {loading ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((i)=><div key={i} className="bh-product-skeleton h-[260px] animate-pulse rounded-2xl bg-[#16161A]"/>)}</div>
+          {loading ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((i)=><div key={i} className="bh-product-skeleton h-[260px] animate-pulse rounded-2xl border border-[#E8DED2] bg-[#F1EAE0]"/>)}</div>
           : catalogError ? <div className="border border-[#d8d0c4] bg-white/60 p-8 text-center"><p className="font-bold">المنيو غير متاح حالياً</p><p className="mt-2 text-sm text-[#777064]">{catalogError}</p><button onClick={()=>location.reload()} className="mt-4 text-sm font-bold text-[#a84f32]">إعادة المحاولة</button></div>
           : availableProducts.length === 0 ? <div className="py-16 text-center text-sm text-[#777064]">لا توجد أصناف مطابقة في هذا القسم.</div>
           : <div className="space-y-14">
